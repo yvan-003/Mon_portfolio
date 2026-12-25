@@ -1,16 +1,33 @@
-# React + Vite
+# Portfolio de Paul Yvan Seka
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio personnel basé sur la version complète fournie par Yann : présentation, projets, compétences, parcours et contact, avec thème clair/sombre et animations de verre liquide en WebGL.
 
-Currently, two official plugins are available:
+## Développement local
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm ci
+npm run dev
+```
 
-## React Compiler
+Ouvrir l’adresse affichée par Vite dans le terminal.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Vérifications et compilation
 
-## Expanding the ESLint configuration
+```bash
+npm run lint
+npm run build
+npm run preview
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Le résultat de la compilation se trouve dans `dist/`.
+
+## Organisation
+
+- `index.html` : contenu de la page et shader du verre.
+- `src/styles.css` : apparence et adaptations aux tailles d’écran.
+- `src/main.js` : interactions et animations, avec chargement du portrait adapté à Safari.
+- `public/` : portrait transparent, police locale, captures, icônes et CV.
+
+## Publication
+
+Chaque push sur `main` lance `.github/workflows/deploy-pages.yml`, qui compile puis publie `dist/` sur GitHub Pages.
