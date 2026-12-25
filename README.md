@@ -23,7 +23,10 @@ Le résultat de la compilation se trouve dans `dist/`.
 
 ## Organisation
 
-- `index.html` : contenu de la page et shader du verre.
+- `index.html` contient la présentation, trois projets, le parcours et les coordonnées.
+- `projets.html` propose le sommaire et les onze fiches détaillées.
+- `src/projects/` regroupe les fiches partagées, incluses dans les deux pages par Vite, et les effectifs agrégés du simulateur DeciChurn.
+- `src/verre.html` contient le shader commun aux deux pages.
 - `src/styles.css` : apparence et adaptations aux tailles d’écran.
 - `src/main.js` : interactions et animations, avec chargement du portrait adapté à Safari.
 - `public/` : portrait transparent, police locale, captures, icônes et CV.

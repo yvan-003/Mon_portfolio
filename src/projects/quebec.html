@@ -1,0 +1,25 @@
+<article class="qc" id="p3">
+  <div class="hdq"><p class="kind">Registre des entreprises du Québec · PostgreSQL</p>
+    <h3>À Québec, quelle part des dossiers porte le statut «&nbsp;Immatriculée&nbsp;»&nbsp;?</h3>
+  </div>
+  <p class="n39"><b>46,95 %</b><span>50 382 dossiers sur 107 305 avec un domicile identifié à Québec</span></p>
+  <div class="sp" role="img" aria-label="46,95 % immatriculées, 53,05 % autres statuts"><i></i></div>
+  <div class="lg"><span>Immatriculées</span><span>Autres statuts, 53,05 %</span></div>
+  <div class="qd">
+    <pre tabindex="0" aria-label="Calcul de la part des immatriculations"><code><em>SELECT</em> <em>ROUND</em>(
+  100.0 * <em>COUNT</em>(*) <em>FILTER</em> (
+    <em>WHERE</em> statut_code = 'IM'
+  ) / <em>COUNT</em>(*), 2
+) <em>AS</em> pct_im
+<em>FROM</em> req.entreprise_clean
+<em>JOIN</em> req.dim_localite <em>USING</em> (localite_id)
+<em>WHERE</em> localite = 'QUEBEC'</code></pre>
+    <div><h4>Le domicile déclaré comme point de départ</h4>
+      <p class="p">J’ai traité 2 903 373 dossiers et isolé les adresses portant le libellé « Québec » dans la province. Parmi les immatriculations retenues, les sociétés de portefeuille arrivent en tête avec 8 983 dossiers (17,83 %).</p>
+      <p class="p">Les adresses incomplètes ou libellées autrement peuvent échapper au filtre. L’immatriculation ne prouve pas une activité sur place.</p>
+      <p class="with">SQL, fonctions de fenêtre, vues, index partiel</p>
+      <div class="go"><a class="ln" href="%BASE_URL%projets/secteurs-quebec.csv" download>Télécharger le top 10 (CSV) ↓</a>
+      <a class="ln" href="https://github.com/yvan-003/analyse-entreprises-quebec-sql">Voir le dépôt <i>↗</i></a></div>
+    </div>
+  </div>
+</article>

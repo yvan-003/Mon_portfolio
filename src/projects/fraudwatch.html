@@ -1,0 +1,18 @@
+<article class="pan" id="fraudwatch">
+  <div class="tx">
+    <p class="kind">Fraudwatch · Détection de fraude</p>
+    <h3>Quelles transactions vérifier en priorité&nbsp;?</h3>
+    <p class="p">Fraudwatch classe les transactions selon le score d’une régression logistique. Dans l’application, on peut filtrer les opérations à risque et faire varier le montant en maintenant les autres variables à leur moyenne.</p>
+    <p class="with">Python, Flask, scikit-learn, Bootstrap</p>
+    <a class="ln" href="https://github.com/yvan-003/FRAUDWATCH">Voir le code <i>↗</i></a>
+  </div>
+  <figure class="ui">
+    <b>Tester les règles de classement</b>
+    <div class="risk">
+      <label for="score">Score d’exemple <output for="score" id="percent">55 %</output></label>
+      <input type="range" id="score" value="55" min="0" max="100">
+      <output for="score" id="level" aria-live="polite">Risque modéré</output>
+    </div>
+    <figcaption class="cap">Le curseur illustre les seuils de l’application. Le risque devient modéré à 35 % et élevé à 75 %. Le modèle ne tourne pas sur cette page.</figcaption>
+  </figure>
+</article>
