@@ -156,3 +156,28 @@ footer{padding:22px 0 40px;color:var(--mute);font-size:15px}
   .bar a { padding-inline:9px; font-size:14px }
   .hero .go .b { flex:1 0 auto; font-size:15px; padding-inline:12px }
 }
+
+/* Captures de l’application, également accessibles en pleine taille. */
+.screens { display:grid; grid-column:1/-1; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; align-items:start }
+.cob .screens { order:3 }
+.wide .screens { margin-block:32px 22px }
+.audit .cap b { color:var(--ink) }
+.audit a { position:relative; border-radius:20px }
+.audit a::after {
+  content:"⤢"; position:absolute; bottom:12px; right:12px; width:36px; height:36px;
+  display:grid; place-items:center; background:rgb(15 19 32/.85); color:#fff;
+  border-radius:50%; font:22px/1 system-ui; pointer-events:none
+}
+.notebook { grid-column:1/-1; border-top:1px solid var(--line); padding-top:18px }
+.notebook summary { cursor:pointer; font-weight:700; color:var(--blue) }
+.notebook figure { max-width:600px; margin:24px auto 0 }
+@media(min-width:941px) {
+  #zo { width:fit-content; max-width:94vw }
+  #zo img { width:auto; max-width:min(1280px,94vw); max-height:calc(94dvh - 76px) }
+}
+@media(max-width:940px) {
+  .screens { grid-template-columns:minmax(0,1fr); gap:24px }
+  .audit .cap { margin:12px 4px 0 }
+  #fraudwatch .ui { order:2 }
+  .audit a::after { width:28px; height:28px; bottom:6px; right:6px; font-size:18px }
+}

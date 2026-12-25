@@ -1,5 +1,16 @@
 <article id="p1" class="pan night wide" style="--i:1"><div class="tx"><p class="kind">DeciChurn · Prédiction</p><h3>Quels clients retenir, et avec quel budget ?</h3><p class="p">J’ai entraîné une régression logistique sur 5 634 dossiers télécoms, puis comparé 91 seuils sur les 1 409 dossiers restants. Déplacez le curseur pour voir combien de départs on repère et combien de clients on contacte inutilement.</p><p class="with">Python, scikit-learn, Streamlit</p><a class="ln" href="https://github.com/yvan-003/DeciChurn">Voir le code <i>↗</i></a></div>
-    <div class="sim"><div class="plot"><svg id="cu" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg><canvas aria-hidden="true"></canvas><span>Restent</span><span>Partent</span><em aria-hidden="true"><b>← on laisse</b><b>on contacte →</b></em></div>
+
+  <div class="screens">
+    <figure class="audit">
+      <a href="%BASE_URL%projets/decichurn.jpg" data-z><img src="%BASE_URL%projets/decichurn.jpg" width="1280" height="910" loading="lazy" alt="DeciChurn, indicateurs et graphiques des départs par contrat et ancienneté"></a>
+      <figcaption class="cap"><b>Vue globale</b> · Sur 7 043 clients, 26,5 % ont quitté le service. Le graphique de gauche compare les départs selon la durée du contrat.</figcaption>
+    </figure>
+    <figure class="audit">
+      <a href="%BASE_URL%projets/decichurn-modele.jpg" data-z><img src="%BASE_URL%projets/decichurn-modele.jpg" width="1152" height="859" loading="lazy" alt="DeciChurn, choix du seuil et courbe des coûts sur le jeu de test"></a>
+      <figcaption class="cap"><b>Modèle et décision</b> · Avec les coûts retenus, le minimum sur le jeu de test est de 1 374 $ au seuil de 7 %. Essayez d’autres seuils ci-dessous.</figcaption>
+    </figure>
+  </div>
+  <div class="sim"><div class="plot"><svg id="cu" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg><canvas aria-hidden="true"></canvas><span>Restent</span><span>Partent</span><em aria-hidden="true"><b>← on laisse</b><b>on contacte →</b></em></div>
     <div class="ctl"><div><label for="seuil">Seuil de risque <output id="sv" for="seuil"></output></label><input id="seuil" type="range" min="5" max="95" value="60"><button class="opt" id="opt" type="button"></button></div>
     <dl class="out"><div><dt>clients à contacter</dt><dd id="o1"></dd></div><div><dt>départs repérés</dt><dd id="o2"></dd></div><div><dt>départs manqués</dt><dd id="o3"></dd></div><div><dt>coût total</dt><dd id="o4"></dd></div></dl></div>
     <p class="cap">Les barres regroupent les scores par tranches de 5 points. Le jeu de test compte 374 départs. Chaque contact inutile coûte 2 $ dans la simulation et chaque départ manqué, 20 $. Le minimum observé sur ce test reste exploratoire. Le modèle a atteint 2 000 itérations sans converger.</p></div></article>
