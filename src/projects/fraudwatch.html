@@ -1,26 +1,26 @@
 <article class="pan" id="fraudwatch">
   <div class="tx">
-    <p class="kind">Fraudwatch · Détection de fraude</p>
-    <h3>Quelles transactions vérifier en priorité&nbsp;?</h3>
-    <p class="p">Fraudwatch classe les transactions selon le score d’une régression logistique. Dans l’application, on peut filtrer les opérations à risque et faire varier le montant en maintenant les autres variables à leur moyenne.</p>
+    <p class="kind">{{fraudKind}}</p>
+    <h3>{{fraudTitle}}</h3>
+    <p class="p">{{fraudBody}}</p>
     <p class="with">Python, Flask, scikit-learn, Bootstrap</p>
-    <a class="ln" href="https://github.com/yvan-003/FRAUDWATCH">Voir le code <i>↗</i></a>
+    <a class="ln" href="https://github.com/yvan-003/FRAUDWATCH">{{source}} <i>↗</i></a>
   </div>
   <figure class="audit">
-      <a href="%BASE_URL%projets/fraudwatch.jpg" data-z><img src="%BASE_URL%projets/fraudwatch.jpg" width="1280" height="912" loading="lazy" alt="Tableau de bord Fraudwatch avec la répartition des montants et le taux de fraude"></a>
-      <figcaption class="cap"><b>Tableau de bord</b> · Le jeu public anonymisé contient 492 fraudes sur 284 807 transactions, soit 0,17 %.</figcaption>
+      <a href="%BASE_URL%projets/fraudwatch.jpg" data-z><img src="%BASE_URL%projets/fraudwatch.jpg" width="1280" height="912" loading="lazy" alt="{{dashboardAlt}}"></a>
+      <figcaption class="cap"><b>{{dashboard}}</b> {{dashboardCaption}}</figcaption>
     </figure>
   <figure class="ui">
-    <b>Tester les règles de classement</b>
+    <b>{{fraudRules}}</b>
     <div class="risk">
-      <label for="score">Score d’exemple <output for="score" id="percent">55 %</output></label>
+      <label for="score">{{exampleScore}} <output for="score" id="percent">{{sample}}</output></label>
       <input type="range" id="score" value="55" min="0" max="100">
-      <output for="score" id="level" aria-live="polite">Risque modéré</output>
+      <output for="score" id="level" aria-live="polite">{{moderate}}</output>
     </div>
-    <figcaption class="cap">Le curseur illustre les seuils de l’application. Le risque devient modéré à 35 % et élevé à 75 %. Le modèle ne tourne pas sur cette page.</figcaption>
+    <figcaption class="cap">{{fraudCaption}}</figcaption>
   </figure>
   <figure class="audit">
-      <a href="%BASE_URL%projets/fraudwatch-simulation.jpg" data-z><img src="%BASE_URL%projets/fraudwatch-simulation.jpg" width="1280" height="420" loading="lazy" alt="Fraudwatch, simulation d’un montant de 120,50 $ avec un score de 2,24 %"></a>
-      <figcaption class="cap"><b>Simulation</b> · Pour un montant d’exemple de 120,50 $, le modèle enregistré affiche 2,24 % en fixant les autres variables à leur moyenne.</figcaption>
+      <a href="%BASE_URL%projets/fraudwatch-simulation.jpg" data-z><img src="%BASE_URL%projets/fraudwatch-simulation.jpg" width="1280" height="420" loading="lazy" alt="{{simulationAlt}}"></a>
+      <figcaption class="cap"><b>Simulation</b> {{simulationCaption}}</figcaption>
     </figure>
 </article>

@@ -1,14 +1,14 @@
 <article class="pan cob" id="routine">
   <div class="tx">
-    <p class="kind">Routine · Application Android</p>
-    <h3>Comment garder ses tâches et ses rappels au même endroit&nbsp;?</h3>
-    <p class="p">Routine organise les tâches par catégorie, priorité et échéance. Les tâches et leurs catégories sont conservées sur le téléphone avec Room. Un traitement en arrière-plan déclenche les notifications de rappel.</p>
+    <p class="kind">{{routineKind}}</p>
+    <h3>{{routineTitle}}</h3>
+    <p class="p">{{routineBody}}</p>
     <p class="with">Kotlin, Jetpack Compose, Room, WorkManager</p>
-    <a class="ln" href="https://github.com/yvan-003/8INF257_Project">Voir le code <i>↗</i></a>
+    <a class="ln" href="https://github.com/yvan-003/8INF257_Project">{{source}} <i>↗</i></a>
   </div>
   <figure class="ui">
-    <b>Du formulaire à la notification</b>
-    <ol class="st"><li><i></i>Saisir la tâche<span>Compose</span></li><li><i></i>Lier la catégorie<span>Room</span></li><li><i></i>Planifier le rappel<span>WorkManager</span></li><li><i></i>Notifier<span>Android</span></li></ol>
-    <figcaption class="cap">Le stockage local permet de retrouver les tâches à la prochaine ouverture.</figcaption>
+    <b>{{routineSteps}}</b>
+    <ol class="st"><li><i></i>{{enter}}<span>Compose</span></li><li><i></i>{{category}}<span>Room</span></li><li><i></i>{{schedule}}<span>WorkManager</span></li><li><i></i>{{notify}}<span>Android</span></li></ol>
+    <figcaption class="cap">{{routineCaption}}</figcaption>
   </figure>
 </article>

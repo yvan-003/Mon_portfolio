@@ -1,0 +1,53 @@
+<html lang="{{locale}}">
+<head>
+<meta charset="utf-8">
+<title>{{catalogueTitle}}</title>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{catalogueDescription}}">
+<script>try{const t=localStorage.getItem("mode");if(t=="dark"||t=="light")document.documentElement.dataset.theme=t}catch{}</script><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="{{canonical}}">
+<link rel="alternate" hreflang="fr-CA" href="{{frUrl}}">
+<link rel="alternate" hreflang="en-CA" href="{{enUrl}}">
+<meta property="og:locale" content="{{ogLocale}}">
+<meta property="og:type" content="website"><meta property="og:url" content="{{canonical}}"><meta property="og:title" content="{{catalogueTitle}}"><meta property="og:description" content="{{tagline}}"><meta property="og:image" content="https://paulyvanseka.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<!-- include icons -->
+<link rel="preload" href="%BASE_URL%manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles.css">
+</head>
+<body class="catalog">
+<header class="top"><div class="w"><a class="me g" href="{{homePath}}">Paul Yvan Seka</a><nav class="bar g" aria-label="Sections"><a href="{{homePath}}">{{home}}</a><a href="#haut" aria-current="page">{{projects}}</a><a href="{{homePath}}#contact">Contact</a></nav><div class="act">
+  <a class="language g" href="{{alternate}}" hreflang="{{otherLocale}}" lang="{{otherLocale}}" aria-label="{{switchLanguage}}" title="{{switchLanguage}}">{{otherLanguage}}</a>
+  <button class="md g" id="md" type="button" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="mo" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500Z"/><g class="so"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g></svg></button><a class="b k" href="%BASE_URL%{{pdf}}" aria-label="{{cv}}"><span class="full-label">{{cv}}</span><span class="short-label">{{cvShort}}</span></a></div></div></header>
+<main id="haut">
+<section class="sec w" aria-labelledby="tous">
+  <div class="intro"><p class="who">Paul Yvan Seka</p><h1 id="tous">{{allProjects}}</h1></div>
+  <nav class="jump" aria-label="{{jump}}">
+<div><h2>{{dataBI}}</h2><a href="#idql">IDQL <i aria-hidden="true">↓</i></a><a href="#p0">{{trafficLink}} <i aria-hidden="true">↓</i></a><a href="#p3">{{registryLink}} <i aria-hidden="true">↓</i></a></div>
+<div><h2>{{models}}</h2><a href="#p1">DeciChurn <i aria-hidden="true">↓</i></a><a href="#fraudwatch">Fraudwatch <i aria-hidden="true">↓</i></a><a href="#bank">Bank Marketing <i aria-hidden="true">↓</i></a><a href="#efdt">{{bankruptcy}} <i aria-hidden="true">↓</i></a></div>
+<div><h2>{{cloud}}</h2><a href="#p2">{{orders}} <i aria-hidden="true">↓</i></a><a href="#routine">Routine <i aria-hidden="true">↓</i></a><a href="#azure">{{servers}} <i aria-hidden="true">↓</i></a><a href="#images">{{processing}} <i aria-hidden="true">↓</i></a></div>
+  </nav>
+  <div class="pj">
+<!-- include projects/idql -->
+<!-- include projects/montreal -->
+  </div>
+<!-- include projects/quebec -->
+  <div class="pj rest">
+<!-- include projects/decichurn -->
+<!-- include projects/fraudwatch -->
+<!-- include projects/bank -->
+<!-- include projects/efdt -->
+<!-- include projects/commandes -->
+<!-- include projects/routine -->
+<!-- include projects/azure -->
+<!-- include projects/images -->
+  </div>
+  <div class="go more"><a class="b k" href="{{homePath}}">{{backHome}}</a><a class="b q" href="#haut">{{backTop}}</a></div>
+</section>
+</main>
+<dialog id="zo" data-hint="{{captureHint}}" aria-label="{{imageDialog}}"><button class="b g">{{close}}</button><img alt=""></dialog>
+<footer class="w">© 2026 Paul Yvan Seka</footer>
+<!-- include verre -->
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

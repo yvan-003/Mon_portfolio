@@ -2,8 +2,23 @@
 import counts from './projects/decichurn.json'
 {
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)');
+const english = document.documentElement.lang === 'en-CA'
+const language = $('.language')
+const alternate = language.getAttribute('href')
+function syncLanguageLink() {
+  language.href = alternate + location.hash
+}
+syncLanguageLink()
+addEventListener('hashchange', syncLanguageLink)
+const percent = n => n + (english ? '%' : ' %')
+const money = n => english ? '$' + n.toLocaleString('en-CA') : n.toLocaleString('fr-CA') + ' $'
+
 /* compétences : onglets, carte et forme du verre */
-const INFO=[['Accidents et feux de circulation à Montréal','Dix ans de collisions dans un tableau de bord Power BI','#p0'],['DeciChurn, les clients à retenir','Modèle, seuil et budget dans une application Streamlit','./projets.html#p1'],['IDQL, contrôle de fichiers CSV','Comparer les anomalies avant et après correction','#idql']];
+const INFO=english ? [
+  ['Traffic lights and collisions in Montréal','Ten years of collisions in a Power BI dashboard','#p0'],
+  ['DeciChurn, customer retention','Explore the model, threshold and budget in Streamlit','./projects.html#p1'],
+  ['IDQL, CSV quality checks','Compare errors before and after a correction','#idql']
+] : [['Accidents et feux de circulation à Montréal','Dix ans de collisions dans un tableau de bord Power BI','#p0'],['DeciChurn, les clients à retenir','Modèle, seuil et budget dans une application Streamlit','./projets.html#p1'],['IDQL, contrôle de fichiers CSV','Comparer les anomalies avant et après correction','#idql']];
 const tabs=all('.tabs button'),thumb=$('.tabs i'),say=$('#say');let cur=0,auto=0,wake=()=>{};
 function pick(i,me){cur=i;tabs.forEach((b,j)=>{b.setAttribute('aria-selected',i==j);b.tabIndex=i==j?0:-1});const b=tabs[i];thumb.style.width=b.offsetWidth+'px';thumb.style.transform=`translateX(${b.offsetLeft}px)`;
   say.setAttribute('aria-labelledby','t'+i);const[a,c,h]=INFO[i];if(say.children[0].textContent!==a){say.children[0].textContent=a;say.children[1].textContent=c;say.href=h;say.classList.remove('ch');void say.offsetWidth;say.classList.add('ch')}
@@ -13,8 +28,13 @@ if (tabs.length) { pick(0);document.fonts.ready.then(()=>pick(cur));addEventList
 
 
 /* jours et heures */
-const days=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
-const HM=[[38,23,36,147,224,165,203,237,274,148,86,64],[41,21,24,144,266,191,211,257,360,163,112,89],[33,28,28,145,216,194,213,281,332,205,129,71],[39,25,23,155,240,196,217,271,345,193,112,108],[38,32,36,139,207,188,232,319,274,217,149,121],[66,64,57,51,92,160,217,223,193,138,116,105],[67,66,69,29,73,124,169,196,191,122,98,73]],full=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];$('#hm').innerHTML=days.map((d,y)=>`<span>${d}</span>`+HM[y].map((n,x)=>`<s data-n="${full[y]}, de ${x*2} h à ${x*2+2} h : ${n} accidents" style="--v:${Math.sqrt(n/360).toFixed(2)}"></s>`).join('')).join('')+'<span></span>'+[...Array(12)].map((_,x)=>`<u>${x%2?'':x*2+'h'}</u>`).join('');
+const days=english ? ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] : ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+const HM=[[38,23,36,147,224,165,203,237,274,148,86,64],[41,21,24,144,266,191,211,257,360,163,112,89],[33,28,28,145,216,194,213,281,332,205,129,71],[39,25,23,155,240,196,217,271,345,193,112,108],[38,32,36,139,207,188,232,319,274,217,149,121],[66,64,57,51,92,160,217,223,193,138,116,105],[67,66,69,29,73,124,169,196,191,122,98,73]],full=english ? ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'] : ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche']
+const clockHour = h => (h%12 || 12) + (h%24 < 12 ? ' am' : ' pm')
+const timeLabel = (y,x,n) => english
+  ? `${full[y]}, ${clockHour(2*x)} to ${clockHour(2*x+2)} · ${n} collisions`
+  : `${full[y]}, de ${2*x} h à ${2*x+2} h · ${n} accidents`
+$('#hm').innerHTML=days.map((d,y)=>`<span>${d}</span>`+HM[y].map((n,x)=>`<s data-n="${timeLabel(y,x,n)}" style="--v:${Math.sqrt(n/360).toFixed(2)}"></s>`).join('')).join('')+'<span></span>'+[...Array(12)].map((_,x)=>`<u>${x%2?'':english?String(x*2).padStart(2,'0'):x*2+'h'}</u>`).join('');
 {const c=$('#hc'),f=e=>{const n=e.target.dataset&&e.target.dataset.n;c.textContent=n||c.dataset.t};$('#hm').addEventListener('pointerover',f);$('#hm').addEventListener('pointerdown',f);$('#hm').addEventListener('pointerleave',()=>c.textContent=c.dataset.t);
 const z=$('#zo');if(z.showModal){document.querySelectorAll('[data-z]').forEach(a=>a.onclick=e=>{e.preventDefault();const i=z.querySelector('img'),j=a.querySelector('img');z.classList.remove("zz");i.src=j.src;i.alt=j.alt;z.showModal()});z.onclick=e=>{if(e.target.tagName=="IMG"&&innerWidth<941)z.classList.toggle("zz");else z.close()}}}
 
@@ -49,11 +69,23 @@ const parts = (w,h,s) => [
 ]
 
 if (plot && sl) {
-const sim=()=>{const [fp,hit]=counts[sl.value],n=hit+fp,v=sl.value/100;sl.style.setProperty('--x',(sl.value-5)/.9+'%');plot.style.setProperty('--t',sl.value+'%');{const W=plot.clientWidth,x=v*W,m=W>500?170:136;plot.classList.toggle('nl',x<m);plot.classList.toggle('nr',W-x<m)};sl.setAttribute('aria-valuetext',`${sl.value} %, ${n} clients à contacter, ${departures-hit} départs manqués, coût ${cost(sl.value)} $`);$('#sv').textContent=sl.value+' %';$('#o1').textContent=n;$('#o2').textContent=hit;$('#o3').textContent=departures-hit;$('#o4').textContent=cost(sl.value).toLocaleString('fr-CA')+' $';$('#opt').textContent=sl.value==best?'C’est le seuil le moins coûteux':`Minimum observé à ${best} %`;$('#opt').disabled=sl.value==best;
+const sim=()=>{const [fp,hit]=counts[sl.value],n=hit+fp,v=sl.value/100;sl.style.setProperty('--x',(sl.value-5)/.9+'%');plot.style.setProperty('--t',sl.value+'%');{const W=plot.clientWidth,x=v*W,m=W>500?170:136;plot.classList.toggle('nl',x<m);plot.classList.toggle('nr',W-x<m)};const amount = money(cost(sl.value))
+sl.setAttribute('aria-valuetext', english
+  ? `${percent(sl.value)}, ${n} customers to contact, ${departures-hit} departures missed, cost ${amount}`
+  : `${percent(sl.value)}, ${n} clients à contacter, ${departures-hit} départs manqués, coût ${amount}`)
+$('#sv').textContent=percent(sl.value)
+$('#o1').textContent=n
+$('#o2').textContent=hit
+$('#o3').textContent=departures-hit
+$('#o4').textContent=amount
+$('#opt').textContent=sl.value==best
+  ? (english ? 'Lowest observed cost' : 'C’est le seuil le moins coûteux')
+  : (english ? 'Lowest cost at ' : 'Minimum observé à ') + percent(best)
+$('#opt').disabled=sl.value==best
 if(!plot.classList.contains('on'))$('#cu').innerHTML=parts(1000,300,v).map(([d,c])=>`<path d="${d}" fill="${c}"/>`).join('')+`<path d="M${v*1000} 0V300" stroke="#fff" stroke-width="3"/>`;redraw()};sl.oninput=sim;$('#opt').onclick=()=>{const a=+sl.value,t0=performance.now(),f=n=>{const u=calm.matches?1:Math.min(1,(n-t0)/700);sl.value=Math.round(a+(best-a)*(1-(1-u)**3));sim();if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)};sim();addEventListener('resize',sim);
 let drag=0;const to=e=>{const b=plot.getBoundingClientRect();sl.value=Math.round((e.clientX-b.left)/b.width*100);sim()};plot.onpointerdown=e=>{drag=1;plot.setPointerCapture(e.pointerId);to(e)};plot.onpointermove=e=>{if(drag)to(e)};plot.onpointerup=plot.onpointercancel=()=>drag=0;
 }
-if ($('#cp')) $('#cp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('yvannseka@icloud.com');b.textContent='Adresse copiée'}catch{getSelection().selectAllChildren($('.fin .k'));b.textContent='Sélectionnée'}setTimeout(()=>b.textContent='Copier l’adresse',2400)};
+if ($('#cp')) $('#cp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('yvannseka@icloud.com');b.textContent=english?'Email copied':'Adresse copiée'}catch{getSelection().selectAllChildren($('.fin .k'));b.textContent=english?'Email selected':'Sélectionnée'}setTimeout(()=>b.textContent=english?'Copy email':'Copier l’adresse',2400)};
 /* navigation : section courante, et barre mobile après l'accueil */
 if ($('#competences')) {
 const links=all('.bar a[href^="#"]')
@@ -72,8 +104,10 @@ if (score) {
   const classify = () => {
     const risk = Number(score.value)
     score.style.setProperty('--x',risk+'%')
-    $('#percent').value = risk + ' %'
-    $('#level').value = risk < 35 ? 'Risque faible' : risk < 75 ? 'Risque modéré' : 'Risque élevé · Vérification manuelle'
+    $('#percent').value = percent(risk)
+    $('#level').value = english
+      ? (risk < 35 ? 'Low risk' : risk < 75 ? 'Moderate risk' : 'High risk · Manual review')
+      : risk < 35 ? 'Risque faible' : risk < 75 ? 'Risque modéré' : 'Risque élevé · Vérification manuelle'
   }
   score.addEventListener('input', classify)
   classify()
@@ -86,7 +120,7 @@ const F=[
  (w,h,t,j)=>{if(j&&j<6){const a=j*1.2566+t*.2,q=w*.135;return[w*.66+Math.cos(a)*w*.04,h*.735+Math.sin(a)*w*.04,q,q,q]}const q=[[.13,.50,.06],[.865,.51,.095],[.90,.335,.045]][j?j-5:0],o=Math.sin(t*.8+j*2)*w*.016,l=q[2]*w;return[w*q[0]+o,h*q[1]-o,l,l,l]},
  (w,h,t,j)=>{const l=j>>1,z=w>420,o=Math.sin(t*.8+l*1.2)*w*.02,y=h*.0275;return[w*(z?.65:.5)+o,h*(.652+l*.069),w*(z?.31:.45),y,y]}],KK=[3,40,10],EE=[w=>w*(w>420?.6:.88)/8*.4,w=>w*.1,(w,h)=>h*.0268];
 {const md=$('#md'),R=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)'),isD=()=>R.dataset.theme?R.dataset.theme=='dark':mq.matches,
-  show=()=>{const n=isD();md.classList.toggle('n',n);md.setAttribute('aria-label',n?'Passer en mode clair':'Passer en mode sombre');md.title=md.getAttribute('aria-label');if(R.dataset.theme)document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=n?'#0b0c10':'#ffffff')};
+  show=()=>{const n=isD();md.classList.toggle('n',n);md.setAttribute('aria-label',english ? (n?'Switch to light mode':'Switch to dark mode') : (n?'Passer en mode clair':'Passer en mode sombre'));md.title=md.getAttribute('aria-label');if(R.dataset.theme)document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=n?'#0b0c10':'#ffffff')};
 md.hidden=false;show();mq.addEventListener('change',show);new MutationObserver(show).observe(R,{attributeFilter:['data-theme']});
 md.onclick=()=>{const t=isD()?'light':'dark',f=()=>{R.dataset.theme=t;show()};try{localStorage.setItem('mode',t)}catch { /* Storage or image decoding can be unavailable. */ }document.startViewTransition&&!calm.matches?document.startViewTransition(f):f()}}
 const dark=()=>{const t=document.documentElement.dataset.theme;return t?t=='dark':matchMedia('(prefers-color-scheme:dark)').matches};

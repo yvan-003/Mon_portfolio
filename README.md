@@ -23,10 +23,11 @@ Le résultat de la compilation se trouve dans `dist/`.
 
 ## Organisation
 
-- `index.html` contient la présentation, trois projets, le parcours et les coordonnées.
-- `projets.html` propose le sommaire et les onze fiches détaillées.
-- `src/projects/` regroupe les fiches partagées, incluses dans les deux pages par Vite, et les effectifs agrégés du simulateur DeciChurn.
-- `src/verre.html` contient le shader commun aux deux pages.
+- Vite génère l’accueil en français (`index.html`) et en anglais (`en.html`) à partir de `src/home.html`.
+- `src/catalogue.html` fournit le sommaire et les onze fiches en français (`projets.html`) et en anglais (`projects.html`).
+- `src/locales/fr.json` et `src/locales/en.json` contiennent les textes des pages. Les interactions sont traduites dans `src/main.js`.
+- `src/projects/` regroupe les fiches partagées et les effectifs agrégés du simulateur DeciChurn.
+- `src/verre.html` contient le shader commun aux pages.
 - `src/styles.css` : apparence et adaptations aux tailles d’écran.
 - `src/main.js` : interactions et animations, avec chargement du portrait adapté à Safari.
 - `public/` : portrait transparent, police locale, captures, icônes et CV.
