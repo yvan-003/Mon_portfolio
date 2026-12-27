@@ -1,0 +1,10 @@
+{
+  "name": "Paul Yvan Seka – Portfolio",
+  "short_name": "Paul Yvan Seka",
+  "lang": "fr-CA",
+  "start_url": "./",
+  "icons": [
+    { "src": "portfolio-pys-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "portfolio-pys-logo-square.png?v=graphique-c", "sizes": "512x512", "type": "image/png" }
+  ]
+}
